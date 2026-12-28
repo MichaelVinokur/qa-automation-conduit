@@ -1,8 +1,8 @@
 from ex2_classes import User
-def describe_status(code):
+def describe_status(code: int) -> str :
     a = {200:"OK",201:"Created",401:"Unauthorized",403:"Forbidden",404:"Not Found"}
     if code in a:
-        return a.get(code) 
+        return a[code] 
     else:
         raise ValueError(f"Unknown status code: {code}")
 
@@ -10,7 +10,7 @@ def describe_status(code):
 class LoginFailedError(Exception):
     pass
 
-def login(user, password):
+def login(user: User, password: str) -> None:
     if user.password != password:
         raise LoginFailedError()
 
@@ -18,14 +18,14 @@ def login(user, password):
 try:
     print(describe_status(-300))
 
-except ValueError as a:
-    print(a)
+except ValueError as e:
+    print(e)
 finally:
     print("done")  
 
 try:
-    a = User("user1","email@gmail.com","12345678")
-    login(a,"1234")
+    user = User("user1","email@gmail.com","12345678")
+    login(user,"1234")
 
 except LoginFailedError:
     print("password incorrect")
