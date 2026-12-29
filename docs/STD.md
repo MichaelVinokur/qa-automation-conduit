@@ -32,3 +32,11 @@
 | AR-05 | Publish an article with no body | User "michael1" is logged in | 1. Open /editor 2. Enter title "My first article", description "about me", leave the body empty 3. Click "Publish Article" | Error that the body is missing, article is not published | POST, 422, "bodycan't be blank" | Pass |
 | AR-06 | View an article of another user | User "michael3" is logged in, user "michael1" has an article "test" | 1. Open /article/test | Article is shown without "Edit Article" and "Delete Article" buttons | Article is shown, like, follow and comment are available, no edit or delete buttons | Pass |
 | AR-07 | Edit an article of another user by URL | User "michael3" is logged in, user "michael1" has an article "test" | 1. Open /editor/test 2. Change the title to "test is gone" 3. Click "Publish Article" | Error that editing is not allowed, article is not changed | PUT, 403, "articleforbidden", article is not changed | Pass |
+
+## Comments
+
+| ID | Title | Precondition | Steps | Expected | Actual | Status |
+|---|---|---|---|---|---|---|
+| CO-01 | Add a comment to an article | User "michael3" is logged in, user "michael1" has an article "test" | 1. Open /article/test 2. Write the comment "nice article" 3. Click "test" | Comment is added and shown under the article | POST, 201, comment is shown | Pass |
+| CO-02 | Add an empty comment | User "michael3" is logged in, user "michael1" has an article "test" | 1. Open /article/test 2. Leave the comment box empty 3. Click "Post Comment" | Error that the comment is empty, comment is not added | POST, 422, "bodyInput should be a valid string", comment is not added | Pass |
+| CO-03 | Delete your own comment | User "michael3" is logged in and has a comment on the article "test" of user "michael1" | 1. Open /article/test 2. Click the trash icon on the comment | Comment is deleted and no longer shown | DELETE, 204, comment is not shown | Pass |
