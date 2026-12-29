@@ -1,19 +1,19 @@
 class User:
-    def __init__(self, username,email, password):
+    def __init__(self, username: str,email: str, password: str) ->  None:
         self.username = username
         self.email = email
         self.password = password
 
 
-    def is_valid_email(self):
+    def is_valid_email(self) -> bool:
         return (self.email).count("@") == 1 and "." in self.email[(self.email).find("@"):] 
 
 
-    def is_strong_password(self):
+    def is_strong_password(self) -> bool:
          return len(self.password) >= 8 and any(char.isdigit() for char in self.password)
 
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"User(username='{self.username}')"
 
 

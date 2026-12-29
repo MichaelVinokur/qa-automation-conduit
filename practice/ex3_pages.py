@@ -1,23 +1,23 @@
 class BasePage:
 
 
-    def __init__(self, base_url):
+    def __init__(self, base_url: str) -> None:
         self.base_url = base_url
 
 
-    def open(self, path):
+    def open(self, path: str) -> str:
         return self.base_url + path
 
 
 class LoginPage(BasePage):
     path = "/login"
 
-    def open_login(self):
+    def open_login(self) -> str:
         return self.open(self.path)
 
 
 class SettingsPage(BasePage):
-    def __init__(self, base_url, username):
+    def __init__(self, base_url: str, username: str) -> None:
         super().__init__(base_url)
         self.username = username
 

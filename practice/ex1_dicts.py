@@ -6,12 +6,11 @@ articles = [
 ]
 
 
-#ex1
-def titles_by_author(articles, author):
+def titles_by_author(articles: list[dict], author: str) -> list[str]:
     return [article["title"] for article in articles if article["author"] == author]
 
 
-def most_favorited(articles):
+def most_favorited(articles: list[dict]) -> dict:
     if not articles:
         return {}
     best_article = articles[0]
@@ -23,7 +22,7 @@ def most_favorited(articles):
     return best_article
 
 
-def count_tags(articles):
+def count_tags(articles: list[dict]) -> dict:
     tag_counts = {}
     for article in articles:
         for tag in article["tags"]:
@@ -34,7 +33,7 @@ def count_tags(articles):
     return tag_counts
 
 
-def total_favorites_per_author(articles):
+def total_favorites_per_author(articles: list[dict]) -> dict:
     favorites_by_author = {}
     for article in articles:
         if article["author"] in favorites_by_author:
