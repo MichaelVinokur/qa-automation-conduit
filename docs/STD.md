@@ -37,6 +37,25 @@
 
 | ID | Title | Precondition | Steps | Expected | Actual | Status |
 |---|---|---|---|---|---|---|
-| CO-01 | Add a comment to an article | User "michael3" is logged in, user "michael1" has an article "test" | 1. Open /article/test 2. Write the comment "nice article" 3. Click "test" | Comment is added and shown under the article | POST, 201, comment is shown | Pass |
+| CO-01 | Add a comment to an article | User "michael3" is logged in, user "michael1" has an article "test" | 1. Open /article/test 2. Write the comment "test" 3. Click "Post comment" | Comment is added and shown under the article | POST, 201, comment is shown | Pass |
 | CO-02 | Add an empty comment | User "michael3" is logged in, user "michael1" has an article "test" | 1. Open /article/test 2. Leave the comment box empty 3. Click "Post Comment" | Error that the comment is empty, comment is not added | POST, 422, "bodyInput should be a valid string", comment is not added | Pass |
 | CO-03 | Delete your own comment | User "michael3" is logged in and has a comment on the article "test" of user "michael1" | 1. Open /article/test 2. Click the trash icon on the comment | Comment is deleted and no longer shown | DELETE, 204, comment is not shown | Pass |
+| CO-04 | Add a comment with only spaces | User "michael3" is logged in, user "michael1" has an article "test" | 1. Open /article/test 2. Write a comment of 5 spaces 3. Click "Post Comment" | Error that the comment is empty, comment is not added | POST, 201, an empty comment is shown | Fail |
+
+## Follow
+
+| ID | Title | Precondition | Steps | Expected | Actual | Status |
+|---|---|---|---|---|---|---|
+| FO-01 | Articles of a followed user are shown in Your Feed | User "michael3" is logged in and does not follow "michael1", user "michael1" has an article "test" | 1. Open /article/test 2. Click "Follow michael1" 3. Open / and click "Your Feed" | Article "test" is shown in Your Feed | article is shown | Pass |
+
+## Favorites
+
+| ID | Title | Precondition | Steps | Expected | Actual | Status |
+|---|---|---|---|---|---|---|
+| FA-01 | Favorite an article | User "michael3" is logged in and has not favorited the article "test" of user "michael1" | 1. Open /article/test 2. Click "Favorite Article" | The favorite counter goes up by 1 | POST, 200, counter went up by 1 | Pass |
+
+## Settings
+
+| ID | Title | Precondition | Steps | Expected | Actual | Status |
+|---|---|---|---|---|---|---|
+| ST-01 | Change the username | User "michael1" is logged in, no user with username "michael-test" exists | 1. Open /settings 2. Change the username to "michael-test" 3. Click "Update Settings" | The new username is saved and shown in the header | PUT, 200, new username is shown | Pass |
